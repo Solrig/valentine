@@ -1,0 +1,137 @@
+body,
+html,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: "Amatic SC", cursive;
+}
+
+.app::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 20% 20%,
+    rgba(207, 160, 255, 0.3),
+    transparent 40%
+  );
+  pointer-events: none;
+}
+
+.app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #f3e8ff, #e0c3fc); /* lilac gradient */
+  cursor: crosshair;
+}
+
+.title {
+  position: absolute;
+  top: 40px;
+  width: 100%;
+  text-align: center;
+  font-size: 3rem;
+  color: #5d3a86;
+  pointer-events: none;
+}
+
+.heart {
+  position: absolute;
+  font-size: 24px;
+  pointer-events: none;
+}
+
+.subtitle {
+  position: absolute;
+  top: 120px;
+  width: 100%;
+  text-align: center;
+  font-size: 2rem;
+  color: #5d3a86;
+  pointer-events: none;
+}
+
+.signature-container {
+  position: absolute;
+  bottom: 40px;
+
+  left: 0;
+  right: 0; /* 👈 this is the trick */
+  margin: 0 auto; /* 👈 centers it */
+
+  width: fit-content; /* 👈 important */
+  text-align: center;
+
+  background: rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.signature-label {
+  color: #5d3a86;
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.signature-stage {
+  border: 2px dashed #cfa0ff;
+  border-radius: 8px;
+  background: #f8f0ff;
+  cursor: crosshair;
+}
+
+.submit-btn {
+  margin-top: 10px;
+  padding: 8px 16px;
+  background: #cfa0ff;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.submit-btn:hover {
+  transform: scale(1.05);
+}
+
+.thank-you {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 3rem;
+  color: #a87cff;
+  pointer-events: none;
+}
+
+.thank-you-container {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 20;
+  padding: 20px;
+}
+
+.lilac-image {
+  width: min(250px, 70vw);
+  height: auto;
+  filter: drop-shadow(0 0 20px rgba(207, 160, 255, 0.8));
+}
+
+.thank-you-text {
+  margin-top: -50px;
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  color: #a87cff;
+  font-weight: bold;
+  text-shadow: 0 0 15px rgba(168, 124, 255, 0.6);
+}
